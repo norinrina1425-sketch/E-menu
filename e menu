@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khmer Pure Botanicals — Global Virgin Coconut Oil & Wellness Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display for Luxury Botanical Aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivory: {
+              50: '#FDFBF7',
+              100: '#F8F4EC',
+              200: '#EFE7D6',
+            },
+            forest: {
+              700: '#1B4D3E',
+              800: '#143D30',
+              900: '#0D2B22',
+            },
+            gold: {
+              400: '#D4AF37',
+              500: '#C59B27',
+              600: '#A67F1E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivory-50 text-stone-800 font-sans antialiased selection:bg-emerald-200 selection:text-forest-900 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-forest-900 text-ivory-100 text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide border-b border-forest-700">
+    <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+      <span><i class="fa-solid fa-leaf text-gold-400 mr-1"></i> 100% Cold-Pressed Virgin Coconut Oil</span>
+      <span class="hidden sm:inline text-forest-700">•</span>
+      <span><i class="fa-solid fa-truck-fast text-gold-400 mr-1"></i> Phnom Penh Same-Day Delivery ($2)</span>
+      <span class="hidden sm:inline text-forest-700">•</span>
+      <span><i class="fa-solid fa-earth-americas text-gold-400 mr-1"></i> Worldwide Express Shipping</span>
+    </span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-30 bg-ivory-50/95 backdrop-blur-md border-b border-ivory-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Editable Store Logo, Name & Tagline -->
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div id="header-logo-box" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-forest-800 to-forest-700 text-gold-400 flex items-center justify-center shadow-md border border-gold-500/30 shrink-0 overflow-hidden">
+          <i class="fa-solid fa-spa text-xl"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="header-store-name" class="font-serif text-lg sm:text-2xl font-bold text-forest-900 truncate tracking-tight">Khmer Pure Botanicals</h1>
+          <p id="header-store-tagline" class="text-xs text-stone-500 truncate hidden sm:block">Cold-Pressed Virgin Coconut Oil & Natural Wellness — Shipped Worldwide</p>
+        </div>
+      </div>
+
+      <!-- Right Header Controls: Currency Switcher, Cart Trigger & Admin Mode -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- USD / KHR Currency Switcher -->
+        <button id="currency-switch-btn" onclick="toggleCurrency()" title="Switch Store Currency (USD / KHR)"
+          class="px-3 py-2 rounded-xl bg-white hover:bg-ivory-100 active:scale-95 transition text-xs sm:text-sm font-bold text-forest-900 flex items-center gap-1.5 border border-ivory-200 shadow-sm">
+          <span id="currency-symbol" class="text-gold-600 font-extrabold">$</span>
+          <span id="currency-code">USD</span>
+          <i class="fa-solid fa-arrows-rotate text-[10px] text-stone-400"></i>
+        </button>
+
+        <!-- Header Cart Button (Customer View) -->
+        <button id="header-cart-btn" onclick="openCartDrawer()"
+          class="relative px-3 py-2 rounded-xl bg-white hover:bg-ivory-100 active:scale-95 transition text-xs sm:text-sm font-bold text-forest-900 flex items-center gap-2 border border-ivory-200 shadow-sm">
+          <i class="fa-solid fa-bag-shopping text-forest-700"></i>
+          <span class="hidden md:inline">Basket</span>
+          <span id="header-cart-badge" class="px-1.5 py-0.5 rounded-full bg-forest-800 text-white text-[11px] font-extrabold">0</span>
+        </button>
+
+        <!-- Admin Mode Toggle -->
+        <button id="admin-mode-btn" onclick="handleAdminButtonClick()"
+          class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition shadow-sm active:scale-95 bg-forest-900 text-ivory-50 hover:bg-forest-800 border border-forest-700">
+          <i id="admin-mode-icon" class="fa-solid fa-lock text-gold-400"></i>
+          <span id="admin-mode-label">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. CUSTOMER E-COMMERCE STOREFRONT VIEW                                -->
+  <!-- ===================================================================== -->
+  <main id="storefront-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-8">
+    
+    <!-- Luxury Botanical Hero Banner -->
+    <section class="rounded-3xl bg-gradient-to-br from-forest-900 via-forest-800 to-emerald-900 text-ivory-50 p-6 sm:p-10 shadow-xl relative overflow-hidden border border-forest-700">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/30 text-gold-400 text-xs font-semibold backdrop-blur-sm">
+            <i class="fa-solid fa-certificate"></i> Small-Batch Artisanal Harvest • Export Quality
+          </div>
+          <h2 class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+            Pure Cold-Pressed Virgin Coconut Oil & Herbal Care
+          </h2>
+          <p class="text-ivory-200 text-xs sm:text-base max-w-2xl leading-relaxed">
+            Extracted from fresh Cambodian coconuts without heat or chemicals to preserve natural lauric acid, antioxidants, and delicate aroma. Available for Phnom Penh pickup, local delivery, and tracked worldwide shipping.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#catalog-section" class="px-5 py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-forest-900 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+              <span>Shop Collection</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <button onclick="openCartDrawer()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-globe text-gold-400"></i>
+              <span>Shipping & Payment Info</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trust Highlights Card -->
+        <div class="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3.5">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">100% Unrefined & Cold-Pressed</h3>
+              <p class="text-xs text-ivory-200">Zero bleaching, zero preservatives. Safe for skin, hair, baby care, and culinary use.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-plane-departure"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Worldwide & Local Fulfillment</h3>
+              <p class="text-xs text-ivory-200">Phnom Penh Pickup ($0), Local Delivery ($2), or International Air Parcel ($15).</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-shield-heart"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Flexible Pay After Order</h3>
+              <p class="text-xs text-ivory-200">Cash on Pickup, ABA, ACLEDA, Wing, or ABA PayWay International Cards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Decorative Botanical Watermark -->
+      <i class="fa-solid fa-seedling text-white/5 text-[180px] absolute -right-8 -bottom-10 pointer-events-none"></i>
+    </section>
+
+    <!-- Search, Category Filter Pills & Sort Controls -->
+    <section id="catalog-section" class="space-y-4 scroll-mt-24">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Search Bar -->
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i>
+          <input id="store-search-input" type="text" oninput="renderStorefrontCatalog()"
+            placeholder="Search products, benefits, or uses (e.g., hair repair, oil pulling, travel, nasal)..."
+            class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border border-ivory-200 focus:border-forest-700 focus:ring-2 focus:ring-forest-700/15 outline-none text-sm shadow-sm transition" />
+          <button id="clear-store-search-btn" onclick="clearStoreSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-2">
+          <select id="store-sort-select" onchange="renderStorefrontCatalog()"
+            class="w-full md:w-52 px-4 py-3 rounded-2xl bg-white border border-ivory-200 focus:border-forest-700 outline-none text-sm font-semibold text-stone-700 shadow-sm cursor-pointer">
+            <option value="featured">Sort: Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills & Exchange Rate Info -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="store-category-pills" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Category buttons populated via JS -->
+        </div>
+        <div class="text-xs text-stone-500 font-medium shrink-0">
+          Showing <span id="visible-products-count" class="font-bold text-forest-900">0</span> items • Rate: $1 = <span id="header-rate-label">4,100</span> ៛
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Grid -->
+    <section>
+      <div id="store-product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Product cards rendered here -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="store-empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-ivory-200 shadow-sm">
+        <div class="w-16 h-16 rounded-2xl bg-ivory-100 text-stone-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-forest-900 mb-1">No matching botanical products</h3>
+        <p class="text-sm text-stone-500 mb-5">Try adjusting your search keywords or selecting "All" categories.</p>
+        <button onclick="resetStoreFilters()" class="px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold transition">
+          View All Products
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Checkout Bar (Customer View) -->
+  <div id="floating-basket-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-2xl transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+    <button onclick="openCartDrawer()"
+      class="w-full bg-forest-900 hover:bg-forest-800 text-white rounded-2xl p-3.5 sm:p-4 shadow-2xl border border-gold-500/40 flex items-center justify-between gap-4 active:scale-[0.99] transition">
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 rounded-xl bg-gold-500 text-forest-900 font-extrabold flex items-center justify-center">
+          <i class="fa-solid fa-bag-shopping text-lg"></i>
+          <span id="floating-basket-count" class="absolute -top-1.5 -right-1.5 bg-white text-forest-900 text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+        </div>
+        <div class="text-left">
+          <p class="text-[11px] text-gold-400 font-semibold uppercase tracking-wider">Your Shopping Basket</p>
+          <p id="floating-basket-summary" class="text-sm font-bold text-white">0 items selected</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="text-right">
+          <p class="text-[11px] text-ivory-200">Subtotal</p>
+          <p id="floating-basket-subtotal" class="text-base sm:text-lg font-extrabold text-white">$0.00</p>
+        </div>
+        <span class="px-3.5 py-2 rounded-xl bg-gold-500 text-forest-900 font-extrabold text-xs sm:text-sm">
+          Checkout <i class="fa-solid fa-arrow-right ml-1"></i>
+        </span>
+      </div>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. ADMIN DASHBOARD VIEW (PIN-PROTECTED)                               -->
+  <!-- ===================================================================== -->
+  <main id="admin-dashboard-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-6">
+    
+    <!-- Admin Header Banner -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl border border-ivory-200 shadow-sm">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 text-gold-600 text-xs font-extrabold uppercase tracking-wider">Merchant Console</span>
+          <span class="text-xs text-stone-400">PIN Protected</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest-900 mt-1">Storefront, Profit & Global Order Management</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="switchToStorefrontView()" class="px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+          <i class="fa-solid fa-store"></i> View Live Store
+        </button>
+        <button onclick="lockAdminSession()" class="px-3.5 py-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-stone-700 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <i class="fa-solid fa-lock"></i> Lock
+        </button>
+      </div>
+    </div>
+
+    <!-- Profit & Revenue Analytics KPI Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-ivory-200 shadow-sm">
+        <p class="text-xs font-semibold text-stone-500">Total Orders</p>
+        <p id="kpi-orders-count" class="text-xl sm:text-2xl font-extrabold text-forest-900 mt-1">0</p>
+        <p id="kpi-unpaid-orders" class="text-[11px] text-amber-600 font-semibold mt-1">0 awaiting payment</p>
+      </div>
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-ivory-200 shadow-sm">
+        <p class="text-xs font-semibold text-stone-500">Total Revenue</p>
+        <p id="kpi-revenue-usd" class="text-xl sm:text-2xl font-extrabold text-forest-900 mt-1">$0.00</p>
+        <p class="text-[11px] text-stone-400 mt-1">Includes shipping fees</p>
+      </div>
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-ivory-200 shadow-sm">
+        <p class="text-xs font-semibold text-stone-500">Total Product Cost</p>
+        <p id="kpi-cost-usd" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">$0.00</p>
+        <p class="text-[11px] text-stone-400 mt-1">Unit COGS across orders</p>
+      </div>
+      <div class="bg-gradient-to-br from-forest-800 to-forest-900 text-white p-4 sm:p-5 rounded-2xl shadow-md">
+        <p class="text-xs font-semibold text-gold-400">Net Profit</p>
+        <p id="kpi-net-profit-usd" class="text-xl sm:text-2xl font-extrabold mt-1">$0.00</p>
+        <p id="kpi-net-profit-khr" class="text-[11px] text-ivory-200 mt-1">0 ៛</p>
+      </div>
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-ivory-200 shadow-sm col-span-2 sm:col-span-1">
+        <p class="text-xs font-semibold text-stone-500">Profit Margin %</p>
+        <p id="kpi-profit-margin" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">0.0%</p>
+        <p class="text-[11px] text-stone-400 mt-1">Catalog avg margin</p>
+      </div>
+    </section>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="flex items-center gap-2 border-b border-ivory-200 overflow-x-auto pb-px">
+      <button id="admin-tab-btn-products" onclick="switchAdminTab('products')"
+        class="px-4 py-3 text-sm font-bold border-b-2 border-forest-800 text-forest-900 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-boxes-stacked text-gold-600"></i> Product & Profit Manager
+      </button>
+      <button id="admin-tab-btn-orders" onclick="switchAdminTab('orders')"
+        class="px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-forest-900 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-receipt text-gold-600"></i> Order Management Log
+        <span id="admin-orders-count-pill" class="px-2 py-0.5 rounded-full bg-ivory-200 text-forest-900 text-xs font-bold">0</span>
+      </button>
+      <button id="admin-tab-btn-settings" onclick="switchAdminTab('settings')"
+        class="px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-forest-900 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-sliders text-gold-600"></i> Store, Shipping & Payment Settings
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ADMIN TAB 1: PRODUCT & PROFIT MANAGER                               -->
+    <!-- =================================================================== -->
+    <section id="admin-panel-products" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Add / Edit Product Form (Left 5 Cols) -->
+      <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-3xl border border-ivory-200 shadow-sm h-fit">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="product-editor-heading" class="font-serif text-lg font-bold text-forest-900">Add New Product</h3>
+          <button id="cancel-product-edit-btn" onclick="resetProductEditor()" class="hidden text-xs font-bold text-rose-600 hover:underline">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="product-editor-form" onsubmit="saveProductFromForm(event)" class="space-y-4">
+          <input type="hidden" id="edit-prod-id" />
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Product Name *</label>
+            <input id="edit-prod-name" type="text" required placeholder="e.g., Pure Virgin Coconut Oil 500ml"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Category *</label>
+              <input id="edit-prod-category" type="text" list="botanical-categories" required placeholder="Coconut Oil"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm" />
+              <datalist id="botanical-categories">
+                <option value="Coconut Oil"></option>
+                <option value="Wellness & Care"></option>
+                <option value="Bundles"></option>
+              </datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Stock Quantity *</label>
+              <input id="edit-prod-stock" type="number" min="0" step="1" required value="25"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Short Description *</label>
+            <input id="edit-prod-desc" type="text" required placeholder="e.g., Cold-pressed unrefined pure coconut oil in glass/export bottle."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Benefits & Uses Details *</label>
+            <textarea id="edit-prod-benefits" rows="3" required placeholder="List key health, skincare, haircare, and culinary uses..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm"></textarea>
+          </div>
+
+          <!-- Unit Cost & Retail Price with Live Profit Margin Calculator -->
+          <div class="p-4 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Unit Cost ($ USD) *</label>
+                <input id="edit-prod-cost" type="number" step="0.01" min="0" required placeholder="5.50" oninput="recalculateLiveMargin()"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 focus:border-forest-700 outline-none text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Retail Price ($ USD) *</label>
+                <input id="edit-prod-price" type="number" step="0.01" min="0" required placeholder="12.00" oninput="recalculateLiveMargin()"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 focus:border-forest-700 outline-none text-sm font-bold" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-ivory-200 text-xs">
+              <div>
+                <span class="text-stone-500">Net Profit / Unit:</span>
+                <span id="live-unit-profit" class="ml-1 font-extrabold text-forest-800 text-sm">$0.00</span>
+              </div>
+              <div>
+                <span class="text-stone-500">Profit Margin:</span>
+                <span id="live-unit-margin" class="ml-1 font-extrabold text-gold-600 text-sm">0.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Photo Upload (Base64) or Image URL -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Product Image (Upload or URL)</label>
+            <input id="edit-prod-img-url" type="text" placeholder="https://example.com/coconut-oil.jpg" oninput="previewAdminProductImageUrl()"
+              class="w-full px-3.5 py-2 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-xs" />
+            <div class="flex items-center gap-3">
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-semibold transition flex items-center gap-2">
+                <i class="fa-solid fa-camera"></i> Upload Photo
+                <input id="edit-prod-img-file" type="file" accept="image/*" onchange="handleProductPhotoUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="clearProductPhotoInput()" class="text-xs text-stone-400 hover:text-rose-600 font-medium">Clear</button>
+            </div>
+            <div id="admin-prod-preview-wrap" class="hidden mt-2 relative w-20 h-20 rounded-2xl overflow-hidden border border-ivory-200 shadow-sm">
+              <img id="admin-prod-preview-img" src="" alt="Preview" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-2xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-floppy-disk text-gold-400"></i>
+            <span id="product-editor-submit-text">Save Product to Storefront</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Product Catalog & Profit Table (Right 7 Cols) -->
+      <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-3xl border border-ivory-200 shadow-sm flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h3 class="font-serif text-lg font-bold text-forest-900">Catalog Inventory & Profit Table</h3>
+          <div class="relative w-full sm:w-60">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+            <input id="admin-catalog-filter" type="text" oninput="renderAdminCatalogTable()" placeholder="Filter products..."
+              class="w-full pl-8 pr-3 py-2 rounded-xl border border-ivory-200 text-xs focus:border-forest-700 outline-none" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto flex-1">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-ivory-200 text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                <th class="py-3 pr-3">Product & Stock</th>
+                <th class="py-3 px-2 text-right">Cost</th>
+                <th class="py-3 px-2 text-right">Price</th>
+                <th class="py-3 px-2 text-right">Profit</th>
+                <th class="py-3 px-2 text-right">Margin</th>
+                <th class="py-3 pl-2 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-catalog-tbody" class="divide-y divide-ivory-100 text-sm">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ADMIN TAB 2: ORDER MANAGEMENT LOG                                   -->
+    <!-- =================================================================== -->
+    <section id="admin-panel-orders" class="hidden space-y-4">
+      <div class="bg-white p-5 sm:p-6 rounded-3xl border border-ivory-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-forest-900">Worldwide & Local Order Log</h3>
+            <p class="text-xs text-stone-500">Manage customer payments (Paid/Unpaid), fulfillment status, and net profits.</p>
+          </div>
+          <button onclick="exportOrdersCSV()" class="px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold flex items-center gap-2 self-start sm:self-auto shadow-sm">
+            <i class="fa-solid fa-file-csv text-gold-400"></i> Export Orders & Financials (CSV)
+          </button>
+        </div>
+
+        <div id="admin-orders-container" class="space-y-4">
+          <!-- Order cards rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ADMIN TAB 3: STORE, SHIPPING & PAYMENT SETTINGS                     -->
+    <!-- =================================================================== -->
+    <section id="admin-panel-settings" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Store Branding, Logo & Shipping Fees -->
+        <div class="bg-white p-6 rounded-3xl border border-ivory-200 shadow-sm space-y-5">
+          <h3 class="font-serif text-lg font-bold text-forest-900">Store Branding & Shipping Rates</h3>
+
+          <!-- Store Logo Uploader / URL -->
+          <div class="p-4 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-3">
+            <label class="block text-xs font-bold text-stone-700 uppercase">Store Logo</label>
+            <div class="flex items-center gap-4">
+              <div id="settings-logo-preview" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-forest-800 to-forest-700 text-gold-400 flex items-center justify-center shadow overflow-hidden shrink-0">
+                <i class="fa-solid fa-spa text-2xl"></i>
+              </div>
+              <div class="flex-1 space-y-2">
+                <input id="settings-logo-url" type="text" placeholder="Paste logo image URL (optional)" oninput="previewSettingsLogoUrl()"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-ivory-200 text-xs focus:border-forest-700 outline-none" />
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-upload"></i> Upload Logo
+                    <input id="settings-logo-file" type="file" accept="image/*" onchange="handleSettingsLogoUpload(event)" class="hidden" />
+                  </label>
+                  <button type="button" onclick="resetSettingsLogo()" class="px-3 py-1.5 rounded-xl bg-white border border-ivory-200 hover:bg-ivory-50 text-stone-600 text-xs font-semibold">
+                    Default Icon
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Store Name</label>
+              <input id="settings-store-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase mb-1">KHR Exchange Rate ($1 = ៛)</label>
+              <input id="settings-khr-rate" type="number" step="50" min="1000" class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Store Tagline</label>
+            <input id="settings-store-tagline" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 text-sm" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Local Delivery Fee ($ USD)</label>
+              <input id="settings-local-fee" type="number" step="0.50" min="0" class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase mb-1">Worldwide Shipping ($ USD)</label>
+              <input id="settings-intl-fee" type="number" step="1.00" min="0" class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <button onclick="saveAllStoreSettings()" class="w-full py-3 rounded-2xl bg-forest-800 hover:bg-forest-700 text-white text-sm font-bold shadow transition">
+            Save Store Branding & Shipping Rates
+          </button>
+        </div>
+
+        <!-- Payment Account Details & Admin PIN -->
+        <div class="bg-white p-6 rounded-3xl border border-ivory-200 shadow-sm space-y-5">
+          <h3 class="font-serif text-lg font-bold text-forest-900">Payment Accounts & Security PIN</h3>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">ABA Bank Account Name & Number</label>
+              <input id="settings-aba-account" type="text" placeholder="e.g., 000 888 999 — KHMER PURE BOTANICALS"
+                class="w-full px-3.5 py-2 rounded-xl border border-ivory-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">ACLEDA Bank Account Name & Number</label>
+              <input id="settings-acleda-account" type="text" placeholder="e.g., 012 888 999 — KHMER PURE BOTANICALS"
+                class="w-full px-3.5 py-2 rounded-xl border border-ivory-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Wing Account Name & Phone</label>
+              <input id="settings-wing-account" type="text" placeholder="e.g., 012 888 999 — KHMER PURE BOTANICALS"
+                class="w-full px-3.5 py-2 rounded-xl border border-ivory-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">ABA PayWay / International Card Link or Note</label>
+              <input id="settings-payway-note" type="text" placeholder="e.g., PayWay Visa/Mastercard link sent upon order confirmation"
+                class="w-full px-3.5 py-2 rounded-xl border border-ivory-200 text-xs" />
+            </div>
+            <button onclick="saveAllStoreSettings()" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition">
+              Save Payment Accounts
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-ivory-200">
+            <label class="block text-xs font-bold text-stone-700 uppercase mb-1.5">Change Admin PIN (Default: 1234)</label>
+            <div class="flex gap-2">
+              <input id="settings-new-pin" type="password" maxlength="8" placeholder="Enter new 4-8 digit PIN"
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-ivory-200 text-sm" />
+              <button onclick="updateAdminSecurityPin()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-900 text-xs font-extrabold transition">
+                Update PIN
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-ivory-200 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-stone-800">Restore Default Botanical Catalog</p>
+              <p class="text-[11px] text-stone-500">Resets sample coconut oil & wellness products.</p>
+            </div>
+            <button onclick="confirmResetCatalog()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition shrink-0">
+              Reset Catalog
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PRODUCT BENEFITS & USES DETAIL MODAL                         -->
+  <!-- ===================================================================== -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-ivory-200">
+      <div class="relative h-56 sm:h-64 bg-ivory-100">
+        <img id="detail-modal-img" src="" alt="Product" class="w-full h-full object-cover" />
+        <button onclick="closeProductDetailModal()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-800 flex items-center justify-center shadow">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="detail-modal-category" class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-forest-900/90 text-gold-400 text-xs font-bold backdrop-blur-sm">
+          Category
+        </span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 id="detail-modal-title" class="font-serif text-xl font-bold text-forest-900">Product Title</h3>
+            <p id="detail-modal-stock" class="text-xs font-semibold text-emerald-700 mt-0.5">In Stock</p>
+          </div>
+          <p id="detail-modal-price" class="text-xl font-extrabold text-forest-900">$12.00</p>
+        </div>
+        <p id="detail-modal-desc" class="text-sm text-stone-600 leading-relaxed"></p>
+        <div class="p-4 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-forest-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-sparkles text-gold-600"></i> Key Benefits & Everyday Uses
+          </h4>
+          <p id="detail-modal-benefits" class="text-xs sm:text-sm text-stone-700 leading-relaxed"></p>
+        </div>
+        <div class="flex gap-2.5 pt-1">
+          <button onclick="closeProductDetailModal()" class="px-4 py-3 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-stone-700 text-sm font-semibold">
+            Close
+          </button>
+          <button id="detail-modal-add-btn" class="flex-1 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-sm font-bold shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-gold-400"></i> Add to Basket
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SLIDE-OUT SHOPPING CART & WORLDWIDE / LOCAL CHECKOUT         -->
+  <!-- ===================================================================== -->
+  <div id="checkout-drawer" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-xl h-full flex flex-col shadow-2xl overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-ivory-200 flex items-center justify-between bg-ivory-50">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-forest-900">Your Basket & Global Checkout</h3>
+            <p class="text-xs text-stone-500">Select Phnom Penh Pickup, Local Delivery, or Worldwide Shipping</p>
+          </div>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-xl bg-white border border-ivory-200 text-stone-500 hover:text-stone-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Scrollable Cart Items & Checkout Form -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        
+        <!-- Basket Items -->
+        <div id="drawer-cart-items" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Checkout Configuration Form -->
+        <form id="global-checkout-form" onsubmit="handlePlaceOrder(event)" class="space-y-5 pt-4 border-t border-ivory-200">
+          
+          <!-- Step 1: Fulfillment / Shipping Destination Selector -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-forest-900">1. Choose Fulfillment & Destination</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <!-- Store Pickup (Phnom Penh) -->
+              <button type="button" id="fulfill-btn-pickup" onclick="selectFulfillmentMode('pickup')"
+                class="p-3 rounded-2xl border-2 border-forest-800 bg-emerald-50/60 text-forest-900 text-left transition flex flex-col justify-between">
+                <div class="flex items-center justify-between w-full mb-1">
+                  <i class="fa-solid fa-store text-forest-800"></i>
+                  <span id="badge-fee-pickup" class="text-[11px] font-extrabold text-emerald-700">$0.00</span>
+                </div>
+                <span class="text-xs font-bold block">Store Pickup</span>
+                <span class="text-[10px] text-stone-500">Phnom Penh</span>
+              </button>
+
+              <!-- Local Delivery (Phnom Penh) -->
+              <button type="button" id="fulfill-btn-local" onclick="selectFulfillmentMode('local')"
+                class="p-3 rounded-2xl border-2 border-ivory-200 bg-white text-stone-700 hover:bg-ivory-50 text-left transition flex flex-col justify-between">
+                <div class="flex items-center justify-between w-full mb-1">
+                  <i class="fa-solid fa-motorcycle text-gold-600"></i>
+                  <span id="badge-fee-local" class="text-[11px] font-extrabold text-amber-700">+$2.00</span>
+                </div>
+                <span class="text-xs font-bold block">Local Delivery</span>
+                <span class="text-[10px] text-stone-500">Phnom Penh (+8,200 ៛)</span>
+              </button>
+
+              <!-- Worldwide Shipping -->
+              <button type="button" id="fulfill-btn-worldwide" onclick="selectFulfillmentMode('worldwide')"
+                class="p-3 rounded-2xl border-2 border-ivory-200 bg-white text-stone-700 hover:bg-ivory-50 text-left transition flex flex-col justify-between">
+                <div class="flex items-center justify-between w-full mb-1">
+                  <i class="fa-solid fa-plane-departure text-sky-700"></i>
+                  <span id="badge-fee-worldwide" class="text-[11px] font-extrabold text-sky-800">+$15.00</span>
+                </div>
+                <span class="text-xs font-bold block">Worldwide</span>
+                <span class="text-[10px] text-stone-500">International Air</span>
+              </button>
+            </div>
+
+            <!-- Country Selector (Shown only for Worldwide Shipping) -->
+            <div id="worldwide-country-box" class="hidden p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2">
+              <label class="block text-xs font-bold text-sky-950">Destination Country / Region *</label>
+              <select id="checkout-country" onchange="updateCheckoutSummaryBox()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-200 text-sm font-semibold text-stone-800 outline-none">
+                <option value="United States (USA)">United States (USA)</option>
+                <option value="Europe / United Kingdom (UK)">Europe / United Kingdom (UK)</option>
+                <option value="Australia & New Zealand">Australia & New Zealand</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Malaysia">Malaysia</option>
+                <option value="Japan & South Korea">Japan & South Korea</option>
+                <option value="Other International Destination">Other International Destination</option>
+              </select>
+              <p class="text-[11px] text-sky-800 leading-relaxed">
+                <i class="fa-solid fa-circle-info mr-1"></i> International tracked air shipping (7–14 business days). Local import duties/customs (if applicable) are payable upon arrival.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2: Payment Method Selector (Dynamic based on Fulfillment) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-forest-900">2. Payment Method</label>
+              <span id="payment-policy-badge" class="text-[11px] font-semibold text-emerald-700">Cash or Online KHQR</span>
+            </div>
+            <div id="payment-options-grid" class="grid grid-cols-2 gap-2">
+              <!-- Dynamically rendered payment method buttons -->
+            </div>
+          </div>
+
+          <!-- Step 3: Customer Contact & Shipping Address -->
+          <div class="space-y-3">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-forest-900">3. Customer & Delivery Details</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name *</label>
+                <input id="checkout-name" type="text" required placeholder="e.g., Dara Sok / Sarah Jenkins"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Phone / Telegram / WhatsApp *</label>
+                <input id="checkout-contact" type="text" required placeholder="e.g., +855 12 345 678 or @handle"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm" />
+              </div>
+            </div>
+
+            <!-- Shipping Address (Auto-hidden when Store Pickup is chosen) -->
+            <div id="checkout-address-group" class="hidden">
+              <label id="checkout-address-label" class="block text-xs font-semibold text-stone-700 mb-1">Full Delivery / Shipping Address *</label>
+              <textarea id="checkout-address" rows="2" placeholder="Street, City, Postal Code, Country..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Order Notes (Optional)</label>
+              <input id="checkout-notes" type="text" placeholder="Preferred pickup time, gift note, or delivery instructions..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-200 focus:border-forest-700 outline-none text-sm" />
+            </div>
+          </div>
+
+          <!-- Order Totals Box -->
+          <div class="p-4 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-1.5">
+            <div class="flex justify-between text-xs text-stone-600">
+              <span>Items Subtotal (<span id="summary-qty">0</span> items)</span>
+              <span id="summary-subtotal" class="font-bold text-stone-900">$0.00</span>
+            </div>
+            <div class="flex justify-between text-xs text-stone-600">
+              <span id="summary-shipping-label">Store Pickup Fee</span>
+              <span id="summary-shipping-fee" class="font-bold text-stone-900">$0.00</span>
+            </div>
+            <div class="flex justify-between text-xs text-stone-500">
+              <span>Equivalent in Cambodian Riel (៛)</span>
+              <span id="summary-khr-total" class="font-semibold">0 ៛</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-forest-900 pt-2 border-t border-ivory-200">
+              <span>Total Payable</span>
+              <span id="summary-grand-total">$0.00</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-forest-800 hover:bg-forest-700 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle text-gold-400"></i>
+            <span id="place-order-cta-label">Place Order — Pay After Order</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ORDER CONFIRMATION & PAYMENT INSTRUCTIONS RECEIPT            -->
+  <!-- ===================================================================== -->
+  <div id="order-receipt-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-ivory-200 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-forest-800 flex items-center justify-center mx-auto text-2xl mb-3">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-forest-900">Order Confirmed!</h3>
+        <p class="text-xs text-stone-500 mt-1">Status: <span class="font-bold text-amber-700">Unpaid / Pending Payment</span></p>
+      </div>
+
+      <!-- Payment Account Instruction Banner -->
+      <div class="p-3.5 rounded-2xl bg-ivory-100 border border-gold-400/50 space-y-1">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-forest-800">Payment Instructions</p>
+        <p id="receipt-payment-details" class="text-xs font-semibold text-stone-800 leading-relaxed"></p>
+      </div>
+
+      <!-- Copyable Receipt Box -->
+      <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+        <textarea id="receipt-copy-textarea" readonly rows="11"
+          class="w-full bg-transparent text-xs font-mono text-stone-800 outline-none resize-none leading-relaxed"></textarea>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button onclick="copyReceiptText()" class="flex-1 py-3 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-copy text-gold-400"></i> Copy Order Receipt for Telegram / WhatsApp
+        </button>
+        <button onclick="closeReceiptModal()" class="py-3 px-4 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-stone-700 font-bold text-xs sm:text-sm">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: ADMIN PIN UNLOCK MODAL                                       -->
+  <!-- ===================================================================== -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-ivory-200 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-forest-900 text-gold-400 flex items-center justify-center mx-auto text-xl shadow">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <h3 class="font-serif text-lg font-bold text-forest-900">Admin Merchant Login</h3>
+        <p class="text-xs text-stone-500 mt-1">Enter your Admin PIN to access costs, profit margins, and orders. (Default: 1234)</p>
+      </div>
+      <form onsubmit="submitAdminPin(event)" class="space-y-3">
+        <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" required
+          class="w-full text-center tracking-[0.5em] text-xl font-extrabold py-3 rounded-2xl border border-ivory-200 focus:border-forest-700 outline-none" />
+        <p id="admin-pin-error" class="hidden text-xs font-bold text-rose-600">Incorrect PIN. Try again.</p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeAdminPinModal()" class="flex-1 py-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-stone-700 text-sm font-semibold">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-sm font-bold shadow">
+            Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: CUSTOM CONFIRMATION MODAL (NO NATIVE confirm())              -->
+  <!-- ===================================================================== -->
+  <div id="custom-confirm-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-ivory-200 space-y-4">
+      <h3 id="confirm-dialog-title" class="font-serif text-lg font-bold text-forest-900">Confirm Action</h3>
+      <p id="confirm-dialog-body" class="text-sm text-stone-600">Are you sure?</p>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="closeCustomConfirm()" class="flex-1 py-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-stone-700 text-sm font-semibold">
+          Cancel
+        </button>
+        <button id="confirm-dialog-action-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. STORAGE KEYS & DEFAULT SEED DATA
+    // -----------------------------------------------------------------------
+    const STORAGE = {
+      PRODUCTS: 'khmer_botanicals_products_v1',
+      ORDERS: 'khmer_botanicals_orders_v1',
+      SETTINGS: 'khmer_botanicals_settings_v1'
+    };
+
+    const DEFAULT_SETTINGS = {
+      storeName: 'Khmer Pure Botanicals',
+      storeTagline: 'Cold-Pressed Virgin Coconut Oil & Natural Wellness — Shipped Worldwide',
+      storeLogo: '', // Empty = default botanical emblem; supports URL or base64 upload
+      exchangeRate: 4100,
+      adminPin: '1234',
+      localDeliveryFee: 2.00,
+      worldwideShippingFee: 15.00,
+      abaAccount: '000 888 999 — KHMER PURE BOTANICALS',
+      acledaAccount: '012 888 999 — KHMER PURE BOTANICALS',
+      wingAccount: '012 888 999 — KHMER PURE BOTANICALS',
+      paywayNote: 'PayWay International Visa / Mastercard / UnionPay payment link sent via Telegram or Email upon order review.'
+    };
+
+    // High-clarity botanical SVG data-free fallback artwork generator + curated Unsplash photos with onerror fallback
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-vco-500',
+        name: 'Pure Virgin Coconut Oil 500ml',
+        category: 'Coconut Oil',
+        shortDesc: 'Full-size family bottle of 100% unrefined, cold-pressed Cambodian virgin coconut oil.',
+        benefits: '• Deep Skin & Body Moisturizer: Absorbs cleanly to hydrate dry skin.\n• Intensive Hair Repair: Restores shine and strengthens roots as an overnight hair mask.\n• Daily Oil Pulling: Supports oral hygiene and fresh breath.\n• Healthy Culinary Use: Ideal for smoothies, baking, and medium-heat cooking.',
+        price: 12.00,
+        cost: 5.50,
+        stock: 45,
+        image: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'prod-vco-250',
+        name: 'Pure Virgin Coconut Oil 250ml',
+        category: 'Coconut Oil',
+        shortDesc: 'Everyday vanity & kitchen size cold-pressed virgin coconut oil with rich natural aroma.',
+        benefits: '• Gentle Makeup Remover: Dissolves waterproof makeup without irritating sensitive eyes.\n• Baby & Sensitive Skin Care: Pure single-ingredient botanical nourishment.\n• Cuticle & Lip Conditioning: Softens dry hands and chapped lips.',
+        price: 7.50,
+        cost: 3.20,
+        stock: 60,
+        image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'prod-vco-travel',
+        name: 'Cold-Pressed Coconut Oil Travel Set (100ml x 3)',
+        category: 'Bundles',
+        shortDesc: 'Carry-on approved trio of 100ml bottles for flights, gym bags, and gifting.',
+        benefits: '• TSA / Cabin Friendly: Three 100ml bottles ready for international travel.\n• Sun & After-Beach Recovery: Soothes wind-dried or sun-exposed skin.\n• Gift-Ready Trio: Share pure Cambodian wellness with friends and family.',
+        price: 15.00,
+        cost: 6.80,
+        stock: 30,
+        image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'prod-herbal-inhaler',
+        name: 'Herbal Nasal Inhaler Duo',
+        category: 'Wellness & Care',
+        shortDesc: 'Traditional aromatic herbs infused with eucalyptus, menthol, and botanical essential oils.',
+        benefits: '• Instant Sinus & Nasal Clarity: Refreshes breathing in humid or dusty environments.\n• Travel & Motion Comfort: Helps ease dizziness, fatigue, and stuffiness.\n• Pocket-Sized Duo: Keep one at your desk and one in your bag.',
+        price: 4.00,
+        cost: 1.50,
+        stock: 80,
+        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'prod-first-aid-kit',
+        name: 'Natural Wellness First-Aid Kit',
+        category: 'Bundles',
+        shortDesc: 'Complete home & travel care pouch combining virgin coconut oil, soothing balm, and sterile bandages.',
+        benefits: '• All-in-One Family Protection: Combines botanical skin soothing with sterile wound-care essentials.\n• Compact Water-Resistant Pouch: Ideal for road trips, hiking, and home cabinets.\n• Gentle & Practical: Thoughtfully curated for everyday bumps, scrapes, and dry skin.',
+        price: 18.00,
+        cost: 8.50,
+        stock: 22,
+        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. APPLICATION STATE
+    // -----------------------------------------------------------------------
+    let products = [];
+    let orders = [];
+    let settings = { ...DEFAULT_SETTINGS };
+    let cart = {}; // { productId: quantity }
+    let cardQuantities = {}; // { productId: selectedQtyBeforeAdd }
+    let currency = 'USD'; // 'USD' | 'KHR'
+    let activeCategory = 'All';
+    let fulfillmentMode = 'pickup'; // 'pickup' | 'local' | 'worldwide'
+    let paymentMethod = 'Cash on Pickup';
+    let isAdminUnlocked = false;
+    let uploadedProductPhoto = '';
+    let uploadedSettingsLogo = '';
+    let confirmActionCallback = null;
+
+    // -----------------------------------------------------------------------
+    // 3. INITIALIZATION & STORAGE SYNC
+    // -----------------------------------------------------------------------
+    function initStoreApp() {
+      try {
+        const savedSettings = localStorage.getItem(STORAGE.SETTINGS);
+        settings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : { ...DEFAULT_SETTINGS };
+
+        const savedProducts = localStorage.getItem(STORAGE.PRODUCTS);
+        products = savedProducts ? JSON.parse(savedProducts) : [...DEFAULT_PRODUCTS];
+
+        const savedOrders = localStorage.getItem(STORAGE.ORDERS);
+        orders = savedOrders ? JSON.parse(savedOrders) : [];
+      } catch (e) {
+        settings = { ...DEFAULT_SETTINGS };
+        products = [...DEFAULT_PRODUCTS];
+        orders = [];
+      }
+
+      renderBrandHeader();
+      renderCategoryPills();
+      renderStorefrontCatalog();
+      updateBasketIndicators();
+    }
+
+    function persistProducts() {
+      localStorage.setItem(STORAGE.PRODUCTS, JSON.stringify(products));
+    }
+
+    function persistOrders() {
+      localStorage.setItem(STORAGE.ORDERS, JSON.stringify(orders));
+    }
+
+    function persistSettings() {
+      localStorage.setItem(STORAGE.SETTINGS, JSON.stringify(settings));
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CURRENCY & FORMATTING HELPERS
+    // -----------------------------------------------------------------------
+    function formatUSD(amount) {
+      return '$' + (Number(amount) || 0).toFixed(2);
+    }
+
+    function formatKHR(usdAmount) {
+      const riel = Math.round(((Number(usdAmount) || 0) * Number(settings.exchangeRate)) / 100) * 100;
+      return riel.toLocaleString('en-US') + ' ៛';
+    }
+
+    function formatStorePrice(usdAmount) {
+      return currency === 'USD' ? formatUSD(usdAmount) : formatKHR(usdAmount);
+    }
+
+    function toggleCurrency() {
+      currency = currency === 'USD' ? 'KHR' : 'USD';
+      document.getElementById('currency-symbol').textContent = currency === 'USD' ? '$' : '៛';
+      document.getElementById('currency-code').textContent = currency;
+      renderStorefrontCatalog();
+      updateBasketIndicators();
+      if (!document.getElementById('checkout-drawer').classList.contains('hidden')) {
+        renderDrawerItems();
+        updateCheckoutSummaryBox();
+      }
+      showToast(`Display currency switched to ${currency}`, 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. STOREFRONT BRANDING, FILTERING & CATALOG RENDERING
+    // -----------------------------------------------------------------------
+    function renderBrandHeader() {
+      document.getElementById('header-store-name').textContent = settings.storeName;
+      document.getElementById('header-store-tagline').textContent = settings.storeTagline;
+      document.getElementById('header-rate-label').textContent = Number(settings.exchangeRate).toLocaleString('en-US');
+
+      const logoBox = document.getElementById('header-logo-box');
+      if (settings.storeLogo) {
+        logoBox.innerHTML = `<img src="${escapeHtml(settings.storeLogo)}" alt="${escapeHtml(settings.storeName)}" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-spa text-xl\\'></i>'" class="w-full h-full object-cover" />`;
+      } else {
+        logoBox.innerHTML = `<i class="fa-solid fa-spa text-xl"></i>`;
+      }
+    }
+
+    function renderCategoryPills() {
+      const baseCats = ['All', 'Coconut Oil', 'Wellness & Care', 'Bundles'];
+      const dynamicCats = products.map(p => p.category).filter(Boolean);
+      const uniqueCats = Array.from(new Set([...baseCats, ...dynamicCats]));
+
+      const container = document.getElementById('store-category-pills');
+      container.innerHTML = uniqueCats.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button onclick="selectCategoryFilter('${escapeHtml(cat)}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+              isActive
+                ? 'bg-forest-800 text-white shadow-sm'
+                : 'bg-white text-stone-600 hover:bg-ivory-100 border border-ivory-200'
+            }">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategoryFilter(category) {
+      activeCategory = category;
+      renderCategoryPills();
+      renderStorefrontCatalog();
+    }
+
+    function clearStoreSearch() {
+      document.getElementById('store-search-input').value = '';
+      renderStorefrontCatalog();
+    }
+
+    function resetStoreFilters() {
+      activeCategory = 'All';
+      document.getElementById('store-search-input').value = '';
+      document.getElementById('store-sort-select').value = 'featured';
+      renderCategoryPills();
+      renderStorefrontCatalog();
+    }
+
+    function renderStorefrontCatalog() {
+      const searchInput = document.getElementById('store-search-input');
+      const query = (searchInput.value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('store-sort-select').value;
+
+      document.getElementById('clear-store-search-btn').classList.toggle('hidden', query.length === 0);
+
+      let filtered = products.filter(p => {
+        const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchesQuery = !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          (p.shortDesc && p.shortDesc.toLowerCase().includes(query)) ||
+          (p.benefits && p.benefits.toLowerCase().includes(query));
+        return matchesCat && matchesQuery;
+      });
+
+      if (sortMode === 'price_asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortMode === 'price_desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      document.getElementById('visible-products-count').textContent = filtered.length;
+
+      const grid = document.getElementById('store-product-grid');
+      const emptyState = document.getElementById('store-empty-state');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(prod => {
+        const stockNum = Number(prod.stock) || 0;
+        const isOut = stockNum <= 0;
+        const selectedQty = cardQuantities[prod.id] || 1;
+        const inCartQty = cart[prod.id] || 0;
+        const fallbackImg = `https://placehold.co/600x450/1B4D3E/D4AF37?text=${encodeURIComponent(prod.name)}`;
+        const imgSrc = prod.image || fallbackImg;
+
+        return `
+          <article class="bg-white rounded-3xl border border-ivory-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+            <!-- Product Photo -->
+            <div class="relative h-56 bg-ivory-100 overflow-hidden group cursor-pointer" onclick="openProductDetailModal('${prod.id}')">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(prod.name)}"
+                onerror="this.onerror=null;this.src='${fallbackImg}'"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isOut ? 'opacity-60 grayscale' : ''}" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-900/85 text-gold-400 text-[11px] font-bold backdrop-blur-sm">
+                ${escapeHtml(prod.category)}
+              </span>
+              ${inCartQty > 0 ? `
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gold-500 text-forest-900 text-[11px] font-extrabold shadow">
+                  ${inCartQty} in basket
+                </span>` : ''}
+              <button type="button" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-forest-900 text-xs font-bold shadow flex items-center gap-1.5">
+                <i class="fa-solid fa-sparkles text-gold-600"></i> Benefits & Uses
+              </button>
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 onclick="openProductDetailModal('${prod.id}')" class="font-serif text-lg font-bold text-forest-900 leading-snug cursor-pointer hover:text-forest-700">
+                    ${escapeHtml(prod.name)}
+                  </h3>
+                </div>
+                <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                  ${escapeHtml(prod.shortDesc || prod.benefits)}
+                </p>
+              </div>
+
+              <div class="space-y-3 pt-3 border-t border-ivory-100">
+                <!-- Price & Stock Badge -->
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xl font-extrabold text-forest-900">${formatStorePrice(prod.price)}</p>
+                    <p class="text-[11px] text-stone-400">${currency === 'USD' ? formatKHR(prod.price) : formatUSD(prod.price)}</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                    isOut
+                      ? 'bg-rose-100 text-rose-700'
+                      : stockNum <= 10
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-emerald-50 text-emerald-700'
+                  }">
+                    ${isOut ? 'Out of Stock' : `${stockNum} in stock`}
+                  </span>
+                </div>
+
+                <!-- Quantity Selector & Add to Cart Button -->
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center bg-ivory-100 rounded-xl border border-ivory-200 p-1">
+                    <button type="button" ${isOut ? 'disabled' : ''} onclick="adjustCardQty('${prod.id}', -1)"
+                      class="w-7 h-7 rounded-lg bg-white text-stone-700 hover:bg-ivory-200 disabled:opacity-40 flex items-center justify-center text-xs font-bold">
+                      <i class="fa-solid fa-minus"></i>
+                    </button>
+                    <span class="w-8 text-center text-xs font-extrabold text-forest-900">${selectedQty}</span>
+                    <button type="button" ${isOut ? 'disabled' : ''} onclick="adjustCardQty('${prod.id}', 1)"
+                      class="w-7 h-7 rounded-lg bg-white text-stone-700 hover:bg-ivory-200 disabled:opacity-40 flex items-center justify-center text-xs font-bold">
+                      <i class="fa-solid fa-plus"></i>
+                    </button>
+                  </div>
+
+                  <button type="button" ${isOut ? 'disabled' : ''} onclick="addProductToBasket('${prod.id}')"
+                    class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 ${
+                      isOut
+                        ? 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                        : 'bg-forest-800 hover:bg-forest-700 active:scale-95 text-white shadow-sm'
+                    }">
+                    <i class="fa-solid fa-bag-shopping text-gold-400"></i>
+                    <span>${isOut ? 'Sold Out' : 'Add to Cart'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function adjustCardQty(productId, delta) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const maxStock = Math.max(1, Number(prod.stock) || 1);
+      const current = cardQuantities[productId] || 1;
+      cardQuantities[productId] = Math.min(maxStock, Math.max(1, current + delta));
+      renderStorefrontCatalog();
+    }
+
+    function addProductToBasket(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || Number(prod.stock) <= 0) return;
+
+      const qtyToAdd = cardQuantities[productId] || 1;
+      const existingQty = cart[productId] || 0;
+      const maxStock = Number(prod.stock);
+
+      if (existingQty + qtyToAdd > maxStock) {
+        cart[productId] = maxStock;
+        showToast(`Maximum available stock (${maxStock}) added for ${prod.name}`, 'info');
+      } else {
+        cart[productId] = existingQty + qtyToAdd;
+        showToast(`Added ${qtyToAdd} × ${prod.name} to basket`, 'success');
+      }
+
+      cardQuantities[productId] = 1;
+      renderStorefrontCatalog();
+      updateBasketIndicators();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. PRODUCT BENEFITS & USES DETAIL MODAL
+    // -----------------------------------------------------------------------
+    function openProductDetailModal(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+
+      const fallbackImg = `https://placehold.co/600x450/1B4D3E/D4AF37?text=${encodeURIComponent(prod.name)}`;
+      document.getElementById('detail-modal-img').src = prod.image || fallbackImg;
+      document.getElementById('detail-modal-category').textContent = prod.category;
+      document.getElementById('detail-modal-title').textContent = prod.name;
+      document.getElementById('detail-modal-price').textContent = formatStorePrice(prod.price);
+      document.getElementById('detail-modal-desc').textContent = prod.shortDesc || '';
+      document.getElementById('detail-modal-benefits').innerHTML = escapeHtml(prod.benefits).replace(/\n/g, '<br/>');
+
+      const stockNum = Number(prod.stock) || 0;
+      const stockEl = document.getElementById('detail-modal-stock');
+      const addBtn = document.getElementById('detail-modal-add-btn');
+
+      if (stockNum > 0) {
+        stockEl.textContent = `In Stock (${stockNum} units available)`;
+        stockEl.className = 'text-xs font-bold text-emerald-700 mt-0.5';
+        addBtn.disabled = false;
+        addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        addBtn.onclick = () => {
+          addProductToBasket(prod.id);
+          closeProductDetailModal();
+        };
+      } else {
+        stockEl.textContent = 'Out of Stock';
+        stockEl.className = 'text-xs font-bold text-rose-600 mt-0.5';
+        addBtn.disabled = true;
+        addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+    }
+
+    function closeProductDetailModal() {
+      document.getElementById('product-detail-modal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. SHOPPING CART & WORLDWIDE / LOCAL CHECKOUT LOGIC
+    // -----------------------------------------------------------------------
+    function getBasketTotals() {
+      let totalQty = 0;
+      let subtotalUSD = 0;
+      let totalCostUSD = 0;
+      const lineItems = [];
+
+      Object.entries(cart).forEach(([pid, qty]) => {
+        const prod = products.find(p => p.id === pid);
+        if (prod && qty > 0) {
+          const lineRev = prod.price * qty;
+          const lineCost = prod.cost * qty;
+          totalQty += qty;
+          subtotalUSD += lineRev;
+          totalCostUSD += lineCost;
+          lineItems.push({
+            productId: prod.id,
+            name: prod.name,
+            qty,
+            unitPrice: prod.price,
+            unitCost: prod.cost,
+            lineRevenue: lineRev,
+            lineCost
+          });
+        }
+      });
+
+      return { totalQty, subtotalUSD, totalCostUSD, lineItems };
+    }
+
+    function updateBasketIndicators() {
+      const { totalQty, subtotalUSD } = getBasketTotals();
+      document.getElementById('header-cart-badge').textContent = totalQty;
+
+      const floatingBar = document.getElementById('floating-basket-bar');
+      const isStorefront = !document.getElementById('storefront-view').classList.contains('hidden');
+
+      if (totalQty > 0 && isStorefront) {
+        floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+        document.getElementById('floating-basket-count').textContent = totalQty;
+        document.getElementById('floating-basket-summary').textContent = `${totalQty} item${totalQty > 1 ? 's' : ''} in basket`;
+        document.getElementById('floating-basket-subtotal').textContent = formatStorePrice(subtotalUSD);
+      } else {
+        floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+      }
+    }
+
+    function openCartDrawer() {
+      updateFulfillmentFeeBadges();
+      renderDrawerItems();
+      selectFulfillmentMode(fulfillmentMode);
+      document.getElementById('checkout-drawer').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('checkout-drawer').classList.add('hidden');
+    }
+
+    function updateFulfillmentFeeBadges() {
+      document.getElementById('badge-fee-pickup').textContent = formatStorePrice(0);
+      document.getElementById('badge-fee-local').textContent = '+' + formatStorePrice(settings.localDeliveryFee);
+      document.getElementById('badge-fee-worldwide').textContent = '+' + formatStorePrice(settings.worldwideShippingFee);
+    }
+
+    function renderDrawerItems() {
+      const { lineItems } = getBasketTotals();
+      const container = document.getElementById('drawer-cart-items');
+
+      if (lineItems.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 bg-ivory-50 rounded-2xl border border-ivory-200">
+            <p class="text-sm font-bold text-stone-600">Your shopping basket is empty</p>
+            <button type="button" onclick="closeCartDrawer()" class="mt-2 text-xs font-extrabold text-forest-800 hover:underline">
+              Continue Shopping
+            </button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = lineItems.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold text-forest-900 truncate">${escapeHtml(item.name)}</p>
+            <p class="text-xs text-stone-500">${formatStorePrice(item.unitPrice)} each</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="changeCartItemQty('${item.productId}', -1)"
+              class="w-7 h-7 rounded-lg bg-white border border-ivory-200 text-stone-700 hover:bg-ivory-100 flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <span class="w-6 text-center text-xs font-extrabold text-forest-900">${item.qty}</span>
+            <button type="button" onclick="changeCartItemQty('${item.productId}', 1)"
+              class="w-7 h-7 rounded-lg bg-forest-800 text-white hover:bg-forest-700 flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+          <div class="text-right min-w-[72px]">
+            <p class="text-sm font-extrabold text-forest-900">${formatStorePrice(item.lineRevenue)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeCartItemQty(productId, delta) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const next = (cart[productId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = Math.min(Number(prod.stock) || 99, next);
+      }
+      renderStorefrontCatalog();
+      updateBasketIndicators();
+      renderDrawerItems();
+      updateCheckoutSummaryBox();
+    }
+
+    function selectFulfillmentMode(mode) {
+      fulfillmentMode = mode;
+
+      // Update Fulfillment Button Styling
+      const modes = ['pickup', 'local', 'worldwide'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`fulfill-btn-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'p-3 rounded-2xl border-2 border-forest-800 bg-emerald-50/70 text-forest-900 text-left transition flex flex-col justify-between shadow-sm';
+        } else {
+          btn.className = 'p-3 rounded-2xl border-2 border-ivory-200 bg-white text-stone-700 hover:bg-ivory-50 text-left transition flex flex-col justify-between';
+        }
+      });
+
+      // Toggle Country Selector & Shipping Address visibility
+      const countryBox = document.getElementById('worldwide-country-box');
+      const addressGroup = document.getElementById('checkout-address-group');
+      const addressInput = document.getElementById('checkout-address');
+      const addressLabel = document.getElementById('checkout-address-label');
+      const policyBadge = document.getElementById('payment-policy-badge');
+
+      if (mode === 'pickup') {
+        countryBox.classList.add('hidden');
+        addressGroup.classList.add('hidden');
+        addressInput.required = false;
+        policyBadge.textContent = 'Cash on Pickup or Online';
+        policyBadge.className = 'text-[11px] font-semibold text-emerald-700';
+      } else if (mode === 'local') {
+        countryBox.classList.add('hidden');
+        addressGroup.classList.remove('hidden');
+        addressInput.required = true;
+        addressLabel.textContent = 'Phnom Penh Delivery Address / Google Maps Link *';
+        addressInput.placeholder = 'House/Street, Sangkat, Khan, Phnom Penh...';
+        policyBadge.textContent = 'Online Only (ABA, ACLEDA, Wing)';
+        policyBadge.className = 'text-[11px] font-semibold text-amber-700';
+      } else {
+        countryBox.classList.remove('hidden');
+        addressGroup.classList.remove('hidden');
+        addressInput.required = true;
+        addressLabel.textContent = 'International Street Address, City & Postal Code *';
+        addressInput.placeholder = 'Street address, Apartment/Suite, City, State/Province, ZIP/Postal Code...';
+        policyBadge.textContent = 'International Card / Bank Transfer';
+        policyBadge.className = 'text-[11px] font-semibold text-sky-800';
+      }
+
+      // Enforce allowed payment methods for the chosen fulfillment mode
+      const allowedPayments = getAllowedPaymentsForMode(mode);
+      if (!allowedPayments.includes(paymentMethod)) {
+        paymentMethod = allowedPayments[0];
+      }
+
+      renderPaymentMethodButtons(allowedPayments);
+      updateCheckoutSummaryBox();
+    }
+
+    function getAllowedPaymentsForMode(mode) {
+      if (mode === 'pickup') {
+        return ['Cash on Pickup', 'ABA', 'ACLEDA', 'Wing'];
+      }
+      if (mode === 'local') {
+        return ['ABA', 'ACLEDA', 'Wing'];
+      }
+      return ['ABA PayWay (Visa / Mastercard / UnionPay)', 'International Bank Transfer'];
+    }
+
+    function renderPaymentMethodButtons(allowedPayments) {
+      const grid = document.getElementById('payment-options-grid');
+      const icons = {
+        'Cash on Pickup': '<i class="fa-solid fa-money-bill-wave text-emerald-700"></i>',
+        'ABA': '<span class="w-2.5 h-2.5 rounded-full bg-[#005E7C]"></span>',
+        'ACLEDA': '<span class="w-2.5 h-2.5 rounded-full bg-[#1B365D]"></span>',
+        'Wing': '<span class="w-2.5 h-2.5 rounded-full bg-[#8DC63F]"></span>',
+        'ABA PayWay (Visa / Mastercard / UnionPay)': '<i class="fa-solid fa-credit-card text-sky-700"></i>',
+        'International Bank Transfer': '<i class="fa-solid fa-building-columns text-forest-800"></i>'
+      };
+
+      grid.innerHTML = allowedPayments.map(method => {
+        const selected = paymentMethod === method;
+        return `
+          <button type="button" onclick="choosePaymentMethod('${escapeHtml(method)}')"
+            class="p-2.5 rounded-xl border-2 text-xs font-bold flex items-center gap-2 text-left transition ${
+              selected
+                ? 'border-forest-800 bg-emerald-50/70 text-forest-900 shadow-sm'
+                : 'border-ivory-200 bg-white text-stone-700 hover:bg-ivory-50'
+            }">
+            ${icons[method] || '<i class="fa-solid fa-wallet"></i>'}
+            <span class="leading-tight">${escapeHtml(method)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function choosePaymentMethod(method) {
+      paymentMethod = method;
+      renderPaymentMethodButtons(getAllowedPaymentsForMode(fulfillmentMode));
+    }
+
+    function getShippingFeeUSD() {
+      if (fulfillmentMode === 'local') return Number(settings.localDeliveryFee) || 0;
+      if (fulfillmentMode === 'worldwide') return Number(settings.worldwideShippingFee) || 0;
+      return 0;
+    }
+
+    function updateCheckoutSummaryBox() {
+      const { totalQty, subtotalUSD } = getBasketTotals();
+      const shippingUSD = getShippingFeeUSD();
+      const grandTotalUSD = subtotalUSD + shippingUSD;
+
+      let shippingLabel = 'Store Pickup (Phnom Penh)';
+      if (fulfillmentMode === 'local') {
+        shippingLabel = `Local Delivery (+${formatUSD(shippingUSD)})`;
+      } else if (fulfillmentMode === 'worldwide') {
+        const country = document.getElementById('checkout-country').value;
+        shippingLabel = `Worldwide Shipping — ${country}`;
+      }
+
+      document.getElementById('summary-qty').textContent = totalQty;
+      document.getElementById('summary-subtotal').textContent = formatStorePrice(subtotalUSD);
+      document.getElementById('summary-shipping-label').textContent = shippingLabel;
+      document.getElementById('summary-shipping-fee').textContent = formatStorePrice(shippingUSD);
+      document.getElementById('summary-khr-total').textContent = formatKHR(grandTotalUSD);
+      document.getElementById('summary-grand-total').textContent = formatStorePrice(grandTotalUSD);
+    }
+
+    function handlePlaceOrder(event) {
+      event.preventDefault();
+      const { totalQty, subtotalUSD, totalCostUSD, lineItems } = getBasketTotals();
+
+      if (totalQty === 0) {
+        showToast('Please add at least one product to your basket first.', 'error');
+        return;
+      }
+
+      const customerName = document.getElementById('checkout-name').value.trim();
+      const customerContact = document.getElementById('checkout-contact').value.trim();
+      const rawAddress = document.getElementById('checkout-address').value.trim();
+      const orderNotes = document.getElementById('checkout-notes').value.trim();
+      const country = fulfillmentMode === 'worldwide' ? document.getElementById('checkout-country').value : 'Cambodia (Phnom Penh)';
+
+      const shippingUSD = getShippingFeeUSD();
+      const grandTotalUSD = subtotalUSD + shippingUSD;
+      // Net profit = (Items Subtotal - Product Cost). Shipping fee covers carrier/rider cost.
+      const netProfitUSD = subtotalUSD - totalCostUSD;
+
+      let fulfillmentTitle = 'Store Pickup (Phnom Penh)';
+      if (fulfillmentMode === 'local') fulfillmentTitle = `Local Delivery (+${formatUSD(shippingUSD)})`;
+      if (fulfillmentMode === 'worldwide') fulfillmentTitle = `Worldwide Shipping (${country})`;
+
+      const fullAddressDisplay = fulfillmentMode === 'pickup'
+        ? 'Store Pickup — Phnom Penh'
+        : fulfillmentMode === 'worldwide'
+          ? `${rawAddress}, ${country}`
+          : rawAddress;
+
+      const orderId = 'KPB-' + Date.now().toString().slice(-6);
+      const createdAt = new Date().toLocaleString();
+
+      // Deduct stock quantities
+      lineItems.forEach(item => {
+        const prod = products.find(p => p.id === item.productId);
+        if (prod) {
+          prod.stock = Math.max(0, (Number(prod.stock) || 0) - item.qty);
+        }
+      });
+      persistProducts();
+
+      const orderRecord = {
+        id: orderId,
+        createdAt,
+        customerName,
+        customerContact,
+        fulfillmentMode,
+        fulfillmentTitle,
+        country,
+        address: fullAddressDisplay,
+        notes: orderNotes,
+        paymentMethod,
+        paymentStatus: 'Unpaid',
+        orderStatus: 'Pending',
+        items: lineItems,
+        subtotalUSD,
+        shippingUSD,
+        totalRevenueUSD: grandTotalUSD,
+        totalCostUSD,
+        netProfitUSD
+      };
+
+      orders.unshift(orderRecord);
+      persistOrders();
+
+      // Build Payment Instructions based on selected payment method
+      let paymentInstructions = '';
+      if (paymentMethod === 'Cash on Pickup') {
+        paymentInstructions = `Pay ${formatUSD(grandTotalUSD)} (${formatKHR(grandTotalUSD)}) in Cash when picking up your order in Phnom Penh.`;
+      } else if (paymentMethod === 'ABA') {
+        paymentInstructions = `Transfer ${formatUSD(grandTotalUSD)} (${formatKHR(grandTotalUSD)}) to ABA: ${settings.abaAccount}`;
+      } else if (paymentMethod === 'ACLEDA') {
+        paymentInstructions = `Transfer ${formatUSD(grandTotalUSD)} (${formatKHR(grandTotalUSD)}) to ACLEDA: ${settings.acledaAccount}`;
+      } else if (paymentMethod === 'Wing') {
+        paymentInstructions = `Transfer ${formatUSD(grandTotalUSD)} (${formatKHR(grandTotalUSD)}) to Wing: ${settings.wingAccount}`;
+      } else if (paymentMethod.includes('PayWay')) {
+        paymentInstructions = `${settings.paywayNote} Amount: ${formatUSD(grandTotalUSD)}.`;
+      } else {
+        paymentInstructions = `International Transfer for ${formatUSD(grandTotalUSD)} — ${settings.abaAccount}`;
+      }
+
+      const itemsFormatted = lineItems.map(i => `• ${i.name} x${i.qty} — ${formatUSD(i.lineRevenue)}`).join('\n');
+      const receiptText = [
+        `🌿 ${settings.storeName.toUpperCase()} — ORDER RECEIPT`,
+        `Order ID: ${orderId}`,
+        `Date: ${createdAt}`,
+        `----------------------------------------`,
+        `Customer: ${customerName}`,
+        `Contact: ${customerContact}`,
+        `Fulfillment: ${fulfillmentTitle}`,
+        `Address: ${fullAddressDisplay}`,
+        orderNotes ? `Notes: ${orderNotes}` : null,
+        `Payment Method: ${paymentMethod} (Unpaid / Pending)`,
+        `----------------------------------------`,
+        `ITEMS ORDERED:`,
+        itemsFormatted,
+        `----------------------------------------`,
+        `Items Subtotal: ${formatUSD(subtotalUSD)}`,
+        `Shipping / Delivery: ${formatUSD(shippingUSD)}`,
+        `TOTAL PAYABLE: ${formatUSD(grandTotalUSD)} (${formatKHR(grandTotalUSD)})`,
+        `----------------------------------------`,
+        `PAYMENT INFO: ${paymentInstructions}`
+      ].filter(Boolean).join('\n');
+
+      // Reset cart and close drawer
+      cart = {};
+      document.getElementById('global-checkout-form').reset();
+      closeCartDrawer();
+      renderStorefrontCatalog();
+      updateBasketIndicators();
+
+      // Open Receipt Modal
+      document.getElementById('receipt-payment-details').textContent = paymentInstructions;
+      document.getElementById('receipt-copy-textarea').value = receiptText;
+      document.getElementById('order-receipt-modal').classList.remove('hidden');
+      showToast('Order placed! Share your receipt to complete payment.', 'success');
+    }
+
+    function copyReceiptText() {
+      const textarea = document.getElementById('receipt-copy-textarea');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Receipt copied! Ready to paste in Telegram or WhatsApp.', 'success');
+      } catch (e) {
+        showToast('Please select and copy the receipt text manually.', 'error');
+      }
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('order-receipt-modal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. ADMIN AUTHENTICATION & VIEW SWITCHING
+    // -----------------------------------------------------------------------
+    function handleAdminButtonClick() {
+      const isStorefront = !document.getElementById('storefront-view').classList.contains('hidden');
+      if (!isStorefront) {
+        switchToStorefrontView();
+        return;
+      }
+      if (isAdminUnlocked) {
+        switchToAdminView();
+      } else {
+        document.getElementById('admin-pin-input').value = '';
+        document.getElementById('admin-pin-error').classList.add('hidden');
+        document.getElementById('admin-pin-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+      }
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+    }
+
+    function submitAdminPin(event) {
+      event.preventDefault();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === settings.adminPin) {
+        isAdminUnlocked = true;
+        closeAdminPinModal();
+        switchToAdminView();
+        showToast('Merchant Admin Dashboard unlocked', 'success');
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+        document.getElementById('admin-pin-input').value = '';
+      }
+    }
+
+    function switchToAdminView() {
+      document.getElementById('storefront-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      document.getElementById('admin-mode-icon').className = 'fa-solid fa-store text-gold-400';
+      document.getElementById('admin-mode-label').textContent = 'Storefront';
+      updateBasketIndicators();
+      refreshAdminDashboard();
+    }
+
+    function switchToStorefrontView() {
+      document.getElementById('admin-dashboard-view').classList.add('hidden');
+      document.getElementById('storefront-view').classList.remove('hidden');
+      document.getElementById('admin-mode-icon').className = 'fa-solid fa-lock text-gold-400';
+      document.getElementById('admin-mode-label').textContent = 'Admin';
+      renderBrandHeader();
+      renderCategoryPills();
+      renderStorefrontCatalog();
+      updateBasketIndicators();
+    }
+
+    function lockAdminSession() {
+      isAdminUnlocked = false;
+      switchToStorefrontView();
+      showToast('Admin session locked', 'info');
+    }
+
+    function switchAdminTab(tab) {
+      ['products', 'orders', 'settings'].forEach(t => {
+        const panel = document.getElementById(`admin-panel-${t}`);
+        const btn = document.getElementById(`admin-tab-btn-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-3 text-sm font-bold border-b-2 border-forest-800 text-forest-900 whitespace-nowrap flex items-center gap-2';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-forest-900 whitespace-nowrap flex items-center gap-2';
+        }
+      });
+
+      if (tab === 'settings') {
+        populateSettingsFields();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. ADMIN ANALYTICS, PRODUCT MANAGER & ORDERS LOG
+    // -----------------------------------------------------------------------
+    function refreshAdminDashboard() {
+      renderAdminAnalytics();
+      renderAdminCatalogTable();
+      renderAdminOrdersLog();
+    }
+
+    function renderAdminAnalytics() {
+      const totalOrders = orders.length;
+      const unpaidOrders = orders.filter(o => o.paymentStatus !== 'Paid').length;
+      const totalRevenue = orders.reduce((sum, o) => sum + (Number(o.totalRevenueUSD) || 0), 0);
+      const totalCost = orders.reduce((sum, o) => sum + (Number(o.totalCostUSD) || 0), 0);
+      const netProfit = orders.reduce((sum, o) => sum + (Number(o.netProfitUSD) || 0), 0);
+
+      let marginSum = 0;
+      products.forEach(p => {
+        if (p.price > 0) marginSum += ((p.price - p.cost) / p.price) * 100;
+      });
+      const avgMargin = products.length > 0 ? (marginSum / products.length).toFixed(1) : '0.0';
+
+      document.getElementById('kpi-orders-count').textContent = totalOrders;
+      document.getElementById('kpi-unpaid-orders').textContent = `${unpaidOrders} awaiting payment`;
+      document.getElementById('admin-orders-count-pill').textContent = totalOrders;
+      document.getElementById('kpi-revenue-usd').textContent = formatUSD(totalRevenue);
+      document.getElementById('kpi-cost-usd').textContent = formatUSD(totalCost);
+      document.getElementById('kpi-net-profit-usd').textContent = formatUSD(netProfit);
+      document.getElementById('kpi-net-profit-khr').textContent = formatKHR(netProfit);
+      document.getElementById('kpi-profit-margin').textContent = avgMargin + '%';
+    }
+
+    function recalculateLiveMargin() {
+      const cost = parseFloat(document.getElementById('edit-prod-cost').value) || 0;
+      const price = parseFloat(document.getElementById('edit-prod-price').value) || 0;
+      const profit = price - cost;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+
+      const profitEl = document.getElementById('live-unit-profit');
+      const marginEl = document.getElementById('live-unit-margin');
+
+      profitEl.textContent = (profit >= 0 ? '$' : '-$') + Math.abs(profit).toFixed(2);
+      profitEl.className = `ml-1 font-extrabold text-sm ${profit >= 0 ? 'text-forest-800' : 'text-rose-600'}`;
+
+      marginEl.textContent = margin.toFixed(1) + '%';
+      marginEl.className = `ml-1 font-extrabold text-sm ${margin >= 30 ? 'text-gold-600' : 'text-rose-600'}`;
+    }
+
+    function handleProductPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showToast('Image file is larger than 1.5MB. Please pick a smaller image.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        uploadedProductPhoto = e.target.result;
+        document.getElementById('edit-prod-img-url').value = '';
+        showAdminProdPreview(uploadedProductPhoto);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewAdminProductImageUrl() {
+      const url = document.getElementById('edit-prod-img-url').value.trim();
+      if (url) {
+        uploadedProductPhoto = '';
+        showAdminProdPreview(url);
+      } else if (!uploadedProductPhoto) {
+        document.getElementById('admin-prod-preview-wrap').classList.add('hidden');
+      }
+    }
+
+    function showAdminProdPreview(src) {
+      document.getElementById('admin-prod-preview-img').src = src;
+      document.getElementById('admin-prod-preview-wrap').classList.remove('hidden');
+    }
+
+    function clearProductPhotoInput() {
+      uploadedProductPhoto = '';
+      document.getElementById('edit-prod-img-url').value = '';
+      document.getElementById('edit-prod-img-file').value = '';
+      document.getElementById('admin-prod-preview-wrap').classList.add('hidden');
+    }
+
+    function saveProductFromForm(event) {
+      event.preventDefault();
+      const id = document.getElementById('edit-prod-id').value;
+      const name = document.getElementById('edit-prod-name').value.trim();
+      const category = document.getElementById('edit-prod-category').value.trim();
+      const stock = Math.max(0, parseInt(document.getElementById('edit-prod-stock').value, 10) || 0);
+      const shortDesc = document.getElementById('edit-prod-desc').value.trim();
+      const benefits = document.getElementById('edit-prod-benefits').value.trim();
+      const cost = parseFloat(document.getElementById('edit-prod-cost').value) || 0;
+      const price = parseFloat(document.getElementById('edit-prod-price').value) || 0;
+      const urlVal = document.getElementById('edit-prod-img-url').value.trim();
+      const image = uploadedProductPhoto || urlVal;
+
+      if (id) {
+        const idx = products.findIndex(p => p.id === id);
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], name, category, stock, shortDesc, benefits, cost, price, image };
+          showToast(`Updated "${name}"`, 'success');
+        }
+      } else {
+        products.unshift({
+          id: 'prod-' + Date.now(),
+          name,
+          category,
+          stock,
+          shortDesc,
+          benefits,
+          cost,
+          price,
+          image
+        });
+        showToast(`Added "${name}" to storefront`, 'success');
+      }
+
+      persistProducts();
+      resetProductEditor();
+      refreshAdminDashboard();
+    }
+
+    function startEditProduct(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+
+      document.getElementById('edit-prod-id').value = prod.id;
+      document.getElementById('edit-prod-name').value = prod.name;
+      document.getElementById('edit-prod-category').value = prod.category;
+      document.getElementById('edit-prod-stock').value = prod.stock;
+      document.getElementById('edit-prod-desc').value = prod.shortDesc || '';
+      document.getElementById('edit-prod-benefits').value = prod.benefits || '';
+      document.getElementById('edit-prod-cost').value = prod.cost;
+      document.getElementById('edit-prod-price').value = prod.price;
+
+      if (prod.image && prod.image.startsWith('data:')) {
+        uploadedProductPhoto = prod.image;
+        document.getElementById('edit-prod-img-url').value = '';
+        showAdminProdPreview(prod.image);
+      } else {
+        uploadedProductPhoto = '';
+        document.getElementById('edit-prod-img-url').value = prod.image || '';
+        if (prod.image) showAdminProdPreview(prod.image);
+        else document.getElementById('admin-prod-preview-wrap').classList.add('hidden');
+      }
+
+      document.getElementById('product-editor-heading').textContent = 'Edit Product';
+      document.getElementById('product-editor-submit-text').textContent = 'Update Product';
+      document.getElementById('cancel-product-edit-btn').classList.remove('hidden');
+      recalculateLiveMargin();
+      document.getElementById('product-editor-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetProductEditor() {
+      document.getElementById('product-editor-form').reset();
+      document.getElementById('edit-prod-id').value = '';
+      clearProductPhotoInput();
+      document.getElementById('product-editor-heading').textContent = 'Add New Product';
+      document.getElementById('product-editor-submit-text').textContent = 'Save Product to Storefront';
+      document.getElementById('cancel-product-edit-btn').classList.add('hidden');
+      recalculateLiveMargin();
+    }
+
+    function confirmDeleteProduct(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      openCustomConfirm(
+        'Remove Product',
+        `Delete "${prod.name}" from your storefront catalog?`,
+        () => {
+          products = products.filter(p => p.id !== productId);
+          delete cart[productId];
+          persistProducts();
+          refreshAdminDashboard();
+          showToast('Product removed', 'info');
+        }
+      );
+    }
+
+    function renderAdminCatalogTable() {
+      const query = (document.getElementById('admin-catalog-filter').value || '').trim().toLowerCase();
+      const list = products.filter(p => !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+      const tbody = document.getElementById('admin-catalog-tbody');
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-stone-400">No products match your filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => {
+        const profit = p.price - p.cost;
+        const margin = p.price > 0 ? ((profit / p.price) * 100).toFixed(1) : '0.0';
+        const stockNum = Number(p.stock) || 0;
+
+        return `
+          <tr class="hover:bg-ivory-50 transition">
+            <td class="py-3 pr-3">
+              <div class="font-bold text-forest-900 text-xs sm:text-sm">${escapeHtml(p.name)}</div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-[11px] text-stone-500">${escapeHtml(p.category)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${stockNum > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                  ${stockNum > 0 ? `${stockNum} in stock` : 'Sold Out'}
+                </span>
+              </div>
+            </td>
+            <td class="py-3 px-2 text-right text-xs font-medium text-stone-600">${formatUSD(p.cost)}</td>
+            <td class="py-3 px-2 text-right text-xs font-bold text-forest-900">${formatUSD(p.price)}</td>
+            <td class="py-3 px-2 text-right text-xs font-extrabold ${profit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${formatUSD(profit)}</td>
+            <td class="py-3 px-2 text-right">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-gold-400/20 text-gold-600">${margin}%</span>
+            </td>
+            <td class="py-3 pl-2 text-right whitespace-nowrap">
+              <button onclick="startEditProduct('${p.id}')" title="Edit" class="p-2 rounded-lg text-stone-500 hover:text-forest-800 hover:bg-ivory-100 transition">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="confirmDeleteProduct('${p.id}')" title="Delete" class="p-2 rounded-lg text-stone-500 hover:text-rose-600 hover:bg-rose-50 transition">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAdminOrdersLog() {
+      const container = document.getElementById('admin-orders-container');
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-ivory-50 rounded-2xl border border-ivory-200">
+            <i class="fa-solid fa-inbox text-3xl text-stone-300 mb-2"></i>
+            <p class="text-sm font-bold text-stone-700">No orders recorded yet</p>
+            <p class="text-xs text-stone-500 mt-1">Customer orders from Phnom Penh and worldwide will appear here.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => {
+        const isPaid = o.paymentStatus === 'Paid';
+        const isCompleted = o.orderStatus === 'Completed';
+        const itemSummary = o.items.map(i => `${i.name} (x${i.qty})`).join(', ');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border ${isCompleted ? 'border-ivory-200 bg-ivory-50/50' : 'border-forest-700/25 bg-white'} shadow-sm space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-ivory-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-forest-900 text-gold-400">${escapeHtml(o.id)}</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-ivory-100 text-forest-900 border border-ivory-200">
+                  ${escapeHtml(o.fulfillmentTitle)}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200">
+                  ${escapeHtml(o.paymentMethod)}
+                </span>
+                <span class="text-xs text-stone-400">${escapeHtml(o.createdAt)}</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleOrderPaid('${o.id}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                    isPaid ? 'bg-forest-800 text-white hover:bg-forest-700' : 'bg-rose-100 text-rose-800 hover:bg-rose-200'
+                  }">
+                  <i class="fa-solid ${isPaid ? 'fa-check-double text-gold-400' : 'fa-hourglass-half'}"></i>
+                  ${isPaid ? 'Paid' : 'Unpaid'}
+                </button>
+                <button onclick="toggleOrderCompleted('${o.id}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                    isCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                  }">
+                  <i class="fa-solid ${isCompleted ? 'fa-circle-check' : 'fa-clock'}"></i>
+                  ${o.orderStatus}
+                </button>
+                <button onclick="confirmDeleteOrder('${o.id}')" title="Delete Order" class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50">
+                  <i class="fa-solid fa-trash text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div>
+                <p class="text-[10px] font-bold uppercase text-stone-400">Customer</p>
+                <p class="font-bold text-forest-900 text-sm">${escapeHtml(o.customerName)}</p>
+                <p class="text-stone-600">${escapeHtml(o.customerContact)}</p>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase text-stone-400">Destination & Notes</p>
+                <p class="text-stone-700 font-medium">${escapeHtml(o.address)}</p>
+                ${o.notes ? `<p class="text-stone-500 italic mt-0.5">Note: ${escapeHtml(o.notes)}</p>` : ''}
+              </div>
+              <div class="bg-ivory-100 p-3 rounded-xl border border-ivory-200 flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-stone-500">Total</p>
+                  <p class="text-sm font-extrabold text-forest-900">${formatUSD(o.totalRevenueUSD)}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-stone-500">Cost</p>
+                  <p class="text-sm font-bold text-rose-600">${formatUSD(o.totalCostUSD)}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase font-bold text-forest-800">Net Profit</p>
+                  <p class="text-sm font-extrabold text-emerald-700">${formatUSD(o.netProfitUSD)}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-xs text-stone-700 bg-ivory-50 px-3 py-2 rounded-xl border border-ivory-100">
+              <span class="font-bold text-forest-900">Items:</span> ${escapeHtml(itemSummary)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleOrderPaid(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.paymentStatus = order.paymentStatus === 'Paid' ? 'Unpaid' : 'Paid';
+      persistOrders();
+      refreshAdminDashboard();
+      showToast(`Order ${order.id} marked as ${order.paymentStatus}`, 'info');
+    }
+
+    function toggleOrderCompleted(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.orderStatus = order.orderStatus === 'Completed' ? 'Pending' : 'Completed';
+      persistOrders();
+      refreshAdminDashboard();
+      showToast(`Order ${order.id} marked as ${order.orderStatus}`, 'info');
+    }
+
+    function confirmDeleteOrder(orderId) {
+      openCustomConfirm('Delete Order', `Remove order ${orderId} from your records?`, () => {
+        orders = orders.filter(o => o.id !== orderId);
+        persistOrders();
+        refreshAdminDashboard();
+        showToast('Order deleted', 'info');
+      });
+    }
+
+    function exportOrdersCSV() {
+      const headers = ['Order ID', 'Date', 'Customer', 'Contact', 'Fulfillment', 'Country', 'Address', 'Payment Method', 'Payment Status', 'Order Status', 'Subtotal USD', 'Shipping USD', 'Total Revenue USD', 'Product Cost USD', 'Net Profit USD', 'Items'];
+      const rows = orders.map(o => [
+        o.id,
+        `"${o.createdAt}"`,
+        `"${o.customerName.replace(/"/g, '""')}"`,
+        `"${o.customerContact.replace(/"/g, '""')}"`,
+        `"${o.fulfillmentTitle}"`,
+        `"${o.country}"`,
+        `"${o.address.replace(/"/g, '""')}"`,
+        `"${o.paymentMethod}"`,
+        o.paymentStatus,
+        o.orderStatus,
+        (Number(o.subtotalUSD) || 0).toFixed(2),
+        (Number(o.shippingUSD) || 0).toFixed(2),
+        (Number(o.totalRevenueUSD) || 0).toFixed(2),
+        (Number(o.totalCostUSD) || 0).toFixed(2),
+        (Number(o.netProfitUSD) || 0).toFixed(2),
+        `"${o.items.map(i => `${i.name} x${i.qty}`).join('; ')}"`
+      ]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'khmer_pure_botanicals_orders.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Orders & financials exported to CSV', 'success');
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. ADMIN STORE SETTINGS & LOGO MANAGEMENT
+    // -----------------------------------------------------------------------
+    function populateSettingsFields() {
+      document.getElementById('settings-store-name').value = settings.storeName;
+      document.getElementById('settings-store-tagline').value = settings.storeTagline;
+      document.getElementById('settings-khr-rate').value = settings.exchangeRate;
+      document.getElementById('settings-local-fee').value = settings.localDeliveryFee;
+      document.getElementById('settings-intl-fee').value = settings.worldwideShippingFee;
+      document.getElementById('settings-aba-account').value = settings.abaAccount || '';
+      document.getElementById('settings-acleda-account').value = settings.acledaAccount || '';
+      document.getElementById('settings-wing-account').value = settings.wingAccount || '';
+      document.getElementById('settings-payway-note').value = settings.paywayNote || '';
+
+      uploadedSettingsLogo = settings.storeLogo || '';
+      document.getElementById('settings-logo-url').value = (settings.storeLogo && !settings.storeLogo.startsWith('data:')) ? settings.storeLogo : '';
+      renderSettingsLogoPreview(settings.storeLogo);
+    }
+
+    function renderSettingsLogoPreview(src) {
+      const box = document.getElementById('settings-logo-preview');
+      if (src) {
+        box.innerHTML = `<img src="${escapeHtml(src)}" alt="Logo" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-spa text-2xl\\'></i>'" class="w-full h-full object-cover" />`;
+      } else {
+        box.innerHTML = `<i class="fa-solid fa-spa text-2xl"></i>`;
+      }
+    }
+
+    function handleSettingsLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showToast('Logo image is larger than 1.5MB. Please pick a smaller file.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        uploadedSettingsLogo = e.target.result;
+        document.getElementById('settings-logo-url').value = '';
+        renderSettingsLogoPreview(uploadedSettingsLogo);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewSettingsLogoUrl() {
+      const url = document.getElementById('settings-logo-url').value.trim();
+      uploadedSettingsLogo = url;
+      renderSettingsLogoPreview(url);
+    }
+
+    function resetSettingsLogo() {
+      uploadedSettingsLogo = '';
+      document.getElementById('settings-logo-url').value = '';
+      document.getElementById('settings-logo-file').value = '';
+      renderSettingsLogoPreview('');
+      showToast('Logo reset to botanical icon (click Save to apply)', 'info');
+    }
+
+    function saveAllStoreSettings() {
+      const name = document.getElementById('settings-store-name').value.trim();
+      const tagline = document.getElementById('settings-store-tagline').value.trim();
+      const rate = parseFloat(document.getElementById('settings-khr-rate').value);
+      const localFee = parseFloat(document.getElementById('settings-local-fee').value);
+      const intlFee = parseFloat(document.getElementById('settings-intl-fee').value);
+
+      if (name) settings.storeName = name;
+      if (tagline) settings.storeTagline = tagline;
+      if (rate && rate > 0) settings.exchangeRate = rate;
+      if (!isNaN(localFee) && localFee >= 0) settings.localDeliveryFee = localFee;
+      if (!isNaN(intlFee) && intlFee >= 0) settings.worldwideShippingFee = intlFee;
+
+      settings.storeLogo = uploadedSettingsLogo || '';
+      settings.abaAccount = document.getElementById('settings-aba-account').value.trim();
+      settings.acledaAccount = document.getElementById('settings-acleda-account').value.trim();
+      settings.wingAccount = document.getElementById('settings-wing-account').value.trim();
+      settings.paywayNote = document.getElementById('settings-payway-note').value.trim();
+
+      persistSettings();
+      renderBrandHeader();
+      renderAdminAnalytics();
+      showToast('Store settings & payment details saved', 'success');
+    }
+
+    function updateAdminSecurityPin() {
+      const newPin = document.getElementById('settings-new-pin').value.trim();
+      if (newPin.length < 4) {
+        showToast('Admin PIN must be at least 4 characters', 'error');
+        return;
+      }
+      settings.adminPin = newPin;
+      persistSettings();
+      document.getElementById('settings-new-pin').value = '';
+      showToast('Admin PIN updated successfully', 'success');
+    }
+
+    function confirmResetCatalog() {
+      openCustomConfirm(
+        'Restore Default Botanical Catalog',
+        'Reset your product catalog back to the 5 default Virgin Coconut Oil & Wellness items?',
+        () => {
+          products = [...DEFAULT_PRODUCTS];
+          persistProducts();
+          refreshAdminDashboard();
+          showToast('Default botanical catalog restored', 'success');
+        }
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. UI UTILITIES (CONFIRM MODAL, TOASTS, XSS ESCAPING)
+    // -----------------------------------------------------------------------
+    function openCustomConfirm(title, body, onConfirm) {
+      document.getElementById('confirm-dialog-title').textContent = title;
+      document.getElementById('confirm-dialog-body').textContent = body;
+      confirmActionCallback = onConfirm;
+      document.getElementById('custom-confirm-modal').classList.remove('hidden');
+    }
+
+    function closeCustomConfirm() {
+      document.getElementById('custom-confirm-modal').classList.add('hidden');
+      confirmActionCallback = null;
+    }
+
+    document.getElementById('confirm-dialog-action-btn').addEventListener('click', () => {
+      if (typeof confirmActionCallback === 'function') confirmActionCallback();
+      closeCustomConfirm();
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-forest-900 text-white border-gold-500/50',
+        error: 'bg-rose-900 text-white border-rose-700',
+        info: 'bg-stone-900 text-white border-stone-700'
+      };
+      const icons = {
+        success: 'fa-circle-check text-gold-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-sky-400'
+      };
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+      el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return '';
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', initStoreApp);
+  </script>
+</body>
+</html>
